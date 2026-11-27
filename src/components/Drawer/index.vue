@@ -1,142 +1,162 @@
 <template>
-  <div v-if="params.open" class="drawer">
-    <div v-if="params.mask" class="drawer-mask" @click.stop="closeDrawer"></div>
-    <div class="drawer-content">
-      <div v-if="!$slots.header" class="drawer-content-header">
-        <div></div>
-        <div class="drawer-content-header_title">{{ params.title }}</div>
-        <div @click="closeDrawer">❎</div>
+  <Transition name="drawer" appear @enter="showDrawer" @after-leave="hideDrawer">
+    <dialog
+      v-show="open"
+      class="drawer"
+      :class="{ 'drawer-unmasked': !mask }"
+      :aria-labelledby="$slots.header || !title ? undefined : titleId"
+      :aria-label="$slots.header || !title ? title || 'Dialog' : undefined"
+      @cancel.prevent="emit('close')"
+      @click.self="closeFromBackdrop"
+    >
+      <div class="drawer-header">
+        <slot name="header">
+          <h2 v-if="title" :id="titleId">{{ title }}</h2>
+          <button type="button" aria-label="Close dialog" autofocus @click="emit('close')">×</button>
+        </slot>
       </div>
-      <div v-else class="drawer-content-header">
-        <slot name="header"></slot>
-      </div>
-      <div class="drawer-content-section"><slot></slot></div>
-      <div class="drawer-content-footer"><slot name="footer"></slot></div>
-    </div>
-  </div>
+      <div class="drawer-section"><slot /></div>
+      <div v-if="$slots.footer" class="drawer-footer"><slot name="footer" /></div>
+    </dialog>
+  </Transition>
 </template>
 
-<script>
-export default {
-  name: "Drawer",
-  props: {
-    open: {
-      type: Boolean,
-      default: false,
-      required: false,
-    },
-    mask: {
-      type: Boolean,
-      default: true,
-      required: false,
-    },
-    direction: {
-      type: String,
-      default: "bottom",
-      required: false,
-    },
-    title: {
-      type: String,
-      default: "",
-      required: false,
-    },
-  },
-  data() {
-    return {
-      params: {
-        open: false,
-        mask: true,
-        direction: "bottom",
-      },
-    };
-  },
-  mounted() {
-    this.params = Object.assign(this.params, this.$props);
-  },
-  watch: {
-    open(newData, oldData) {
-      this.params.open = newData;
-    },
-  },
-  computed: {
-    // // 抽屉宽度
-    // drawerContentStyle() {
-    //   return {
-    //     width: this.params.open ? this.params.width : "0px",
-    //   };
-    // },
-  },
-  methods: {
-    // 关闭抽屉
-    closeDrawer() {
-      this.params.open = false;
-      this.$emit("close");
-    },
-    // 打开抽屉
-    openDrawer() {
-      this.params.open = true;
-      this.$emit("open");
-    },
-  },
-};
+<script setup lang="ts">
+import { useId } from "vue";
+
+const props = withDefaults(defineProps<{
+  open?: boolean;
+  mask?: boolean;
+  direction?: string;
+  title?: string;
+}>(), {
+  open: false,
+  mask: true,
+  direction: "bottom",
+  title: "",
+});
+const emit = defineEmits<{ close: [] }>();
+const titleId = useId();
+
+function showDrawer(element: Element) {
+  const dialog = element as HTMLDialogElement;
+  if (!dialog.open) dialog.showModal();
+}
+
+function hideDrawer(element: Element) {
+  (element as HTMLDialogElement).close();
+}
+
+function closeFromBackdrop(event: MouseEvent) {
+  const bounds = (event.currentTarget as HTMLDialogElement).getBoundingClientRect();
+  if (props.mask && (event.clientY < bounds.top || event.clientX < bounds.left || event.clientX > bounds.right)) {
+    emit("close");
+  }
+}
 </script>
 
-<style>
+<style scoped>
 .drawer {
   position: fixed;
-  top: 0px;
-  left: 0px;
-  width: 100vw;
-  height: 100vh;
-  z-index: 1000;
-}
-
-.drawer-mask {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background-color: rgba(var(--g-bg-color), 0.3);
-  filter: blur(1px);
-}
-
-.drawer-content {
-  position: absolute;
-  bottom: 0;
-  right: 50%;
-  transform: translateX(50%);
-  max-width: 800px;
-  width: 100vw;
-  height: 80%;
-  background-color: var(--g-bg-color);
-  box-shadow: var(--g-box-shadow-2);
-  border-radius: var(--g-border-radius) var(--g-border-radius) 0 0;
-  transition: all 0.3s;
-}
-
-.drawer-content-header,
-.drawer-content-section,
-.drawer-content-footer {
-  padding: 10px;
-}
-
-.drawer-content-header {
-  display: flex;
-  justify-content: space-between;
-}
-
-.drawer-content-header_title {
-  font-size: var(--g-font-size-1);
+  inset: auto 0 0;
+  box-sizing: border-box;
+  width: min(680px, 100% - 24px);
+  max-height: 80vh;
+  max-height: 80dvh;
+  margin: 0 auto;
+  padding: 0;
+  border: 1px solid var(--g-border-color-1);
+  border-radius: 16px 16px 0 0;
+  background: var(--g-surface);
   color: var(--g-primary-text);
+  box-shadow: var(--g-box-shadow-2);
+  overflow: hidden;
 }
 
-.drawer-content-header div:last-child {
+.drawer[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer::backdrop {
+  background: var(--g-overlay);
+  backdrop-filter: blur(3px);
+}
+
+.drawer-unmasked::backdrop {
+  background: transparent;
+  backdrop-filter: none;
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--g-border-color-1);
+}
+
+.drawer-header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.drawer-header button {
+  margin-inline-start: auto;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--g-border-color-1);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--g-primary-text);
+  font-size: 22px;
   cursor: pointer;
 }
 
-.drawer-content-section {
-  height: 100%;
-  overflow-y: scroll;
+.drawer-header button:hover {
+  background: var(--g-border-color-1);
+}
+
+.drawer-section,
+.drawer-footer {
+  padding: 16px 20px calc(16px + env(safe-area-inset-bottom, 0px));
+}
+
+.drawer-section {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.drawer-enter-active,
+.drawer-leave-active {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+}
+
+.drawer-enter-active::backdrop,
+.drawer-leave-active::backdrop {
+  transition: opacity 220ms ease;
+}
+
+.drawer-enter-from,
+.drawer-leave-to {
+  transform: translateY(28px);
+  opacity: 0;
+}
+
+.drawer-enter-from::backdrop,
+.drawer-leave-to::backdrop {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer-enter-active,
+  .drawer-leave-active,
+  .drawer-enter-active::backdrop,
+  .drawer-leave-active::backdrop {
+    transition: none;
+  }
 }
 </style>

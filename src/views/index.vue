@@ -1,30 +1,39 @@
 <template>
-  <div class="home">A developer who loves code.</div>
+  <div class="home">
+    <h2 aria-label="Thinking...">Thinking<span ref="dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span></h2>
+  </div>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { onMounted, onUnmounted, ref } from "vue";
+import { gsap } from "gsap";
 
-<style scoped lang="scss">
+const dots = ref<HTMLSpanElement>();
+const motion = gsap.matchMedia();
+
+onMounted(() => {
+  motion.add("(prefers-reduced-motion: no-preference)", () => {
+    const points = dots.value!.children;
+    gsap.timeline({ repeat: -1, repeatDelay: 0.28 })
+      .fromTo(points, { opacity: 0 }, { opacity: 1, duration: 0.32, stagger: 0.23 })
+      .to(points, { opacity: 0, duration: 0.28, stagger: 0.1 }, "+=0.48");
+  });
+});
+
+onUnmounted(() => motion.revert());
+</script>
+
+<style scoped>
 .home {
-  position: relative;
-  padding: 10px;
-  height: calc(100vh - 40px - 20px);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
+  min-height: 100%;
+  display: grid;
+  place-items: center;
   color: var(--g-primary-text);
-  box-sizing: border-box;
 }
 
-@media screen and (max-width: 800px) {
-  .home {
-    &-favorite {
-      padding: 0px;
-      width: 0px;
-      display: none;
-      border: none;
-    }
-  }
+.home h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 500;
 }
 </style>

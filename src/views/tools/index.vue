@@ -1,27 +1,23 @@
 <template>
   <div class="tools">
-    <div
+    <RouterLink
       class="tools-item"
-      v-for="(item, index) in tools"
-      :index="index"
-      @click="jump(item)"
+      v-for="item in tools"
+      :key="item.route"
+      :to="item.route"
     >
       {{ item.label }}
-    </div>
+    </RouterLink>
   </div>
 </template>
 
 <script setup>
-const router = useRouter();
 const tools = [
   {
     label: "Wake App",
     route: "/tools/wake_up",
   },
 ];
-const jump = (item) => {
-  router.push({ path: item.route });
-};
 </script>
 
 <style lang="css" scoped>

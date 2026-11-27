@@ -1,14 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 
 <head>
   <meta charset="UTF-8">
+  <script>
+    try {
+      if (localStorage.getItem('wooc-theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+      }
+    } catch {}
+  </script>
   <link rel="icon" href="/favicon.ico">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A developer who loves code.">
-  <meta name="keywords" content="wooc, Wooc, WOOC, zhangchao, zhangchao-wooc">
-
-  <title>Wooc</title>
+  <!-- seo:start --><!-- seo:end -->
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GM48ME9M7S"></script>
   <script>

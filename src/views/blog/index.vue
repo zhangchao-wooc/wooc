@@ -82,7 +82,7 @@ const clickBlogType = (item: BlogTypeItem) => {
     min-height: 300px;
     height: calc(100vh - 100px);
     border-radius: var(--g-border-radius);
-    background-color: var(--g-border-color-1);
+    background-color: var(--g-surface);
     overflow: auto;
     box-sizing: border-box;
   }
@@ -90,14 +90,13 @@ const clickBlogType = (item: BlogTypeItem) => {
     padding: 5px 10px;
     display: flex;
     justify-content: space-between;
-    color: #fff;
+    color: var(--g-primary-text);
+    border-radius: var(--g-border-radius);
     font-size: 12px;
-    transition: all 0.5s;
+    transition: background-color 180ms ease;
     cursor: pointer;
     &:hover {
-      padding-left: 15px;
-      background-color: rgba(255, 255, 255, 0.2);
-      border-radius: var(--g-border-radius);
+      background-color: var(--g-border-color-1);
     }
     &-name {
       flex: 3;
@@ -106,12 +105,14 @@ const clickBlogType = (item: BlogTypeItem) => {
       white-space: nowrap;
     }
     &-type {
+      color: var(--g-primary-text-6);
       flex: 1;
       flex-shrink: 0;
       padding: 0 5px;
       width: 50px;
     }
     &-date {
+      color: var(--g-primary-text-6);
       flex: 1.5;
       flex-shrink: 0;
       padding: 0 5px;
@@ -130,7 +131,7 @@ const clickBlogType = (item: BlogTypeItem) => {
     min-height: 300px;
     width: 200px;
     border-radius: var(--g-border-radius);
-    background-color: var(--g-border-color-1);
+    background-color: var(--g-surface);
     box-sizing: border-box;
     overflow: auto;
   }

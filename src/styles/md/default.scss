@@ -1,5 +1,43 @@
+@use "sass:meta";
+
+:root {
+  --article-heading: #bd79ff;
+}
+
+:root[data-theme="light"] {
+  --article-heading: #6b21a8;
+}
+
+:root[data-theme="light"] .markdown-body {
+  --article-link: #075aa7;
+
+  @include meta.load-css("prismjs/themes/prism.css");
+
+  pre[class*="language-"],
+  :not(pre) > code[class*="language-"] {
+    background: var(--g-surface);
+  }
+
+  code[class*="language-"],
+  pre[class*="language-"] {
+    text-shadow: none;
+  }
+
+  .token.comment,
+  .token.prolog,
+  .token.doctype,
+  .token.cdata {
+    color: #54616e;
+  }
+
+  .token.punctuation {
+    color: #55555b;
+  }
+}
+
 .markdown-body {
-  color: #ddd;
+  --article-link: #7abaff;
+  color: var(--g-primary-text);
   font-size: 15px;
   font-family: -apple-system, system-ui, BlinkMacSystemFont, Helvetica Neue,
     PingFang SC, Hiragino Sans GB, Microsoft YaHei, Arial, sans-serif;
@@ -17,7 +55,6 @@
 
   /* 段落 */
   p {
-    color: #ddd;
     font-size: 15px;
     line-height: 2;
     font-weight: 400;
@@ -37,7 +74,7 @@
   h6 {
     padding: 30px 0;
     margin: 0;
-    color: #9933ff;
+    color: var(--article-heading);
   }
 
   /* 一级标题 */
@@ -72,7 +109,6 @@
   /* 无序列表内容 */
   li {
     line-height: 2;
-    color: #ddd;
     margin-bottom: 0;
     list-style: inherit;
   }
@@ -89,41 +125,36 @@
 
   /* 引用 */
   blockquote {
-    background: #fff9f9;
+    background: var(--g-surface);
     margin: 2em 0;
     padding: 2px 20px;
-    border-left: 4px solid #b2aec5;
+    border-left: 4px solid var(--article-heading);
     border-radius: 5px;
     overflow: auto;
   }
 
   /* 引用文字 */
   blockquote p {
-    color: #333;
     line-height: 2;
   }
 
   /* 链接 */
   a {
-    color: #036aca;
-    border-bottom: 1px solid rgba(3, 106, 202, 0.8);
+    color: var(--article-link);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
     font-weight: 400;
-    text-decoration: none;
   }
 
   /* 加粗 */
   strong {
-    color: #036aca;
-  }
-
-  /* 加粗斜体 */
-  em strong {
-    color: #036aca;
+    color: var(--g-primary-text);
   }
 
   /* 分隔线 */
   hr {
-    border-top: 1px solid #135ce0;
+    border: 0;
+    border-top: 1px solid var(--g-border-color-1);
   }
 
   /* 表格 */
@@ -135,21 +166,25 @@
 
   table th,
   table td {
-    border: 1px solid #dfe2e5;
+    border: 1px solid var(--g-border-color-1);
     padding: 0.6em 1em;
   }
 
-  table tr {
-    border-top: 1px solid #dfe2e5;
-  }
-
+  table th,
   table tr:nth-child(2n) {
-    background-color: #f6f8fa;
+    background-color: var(--g-surface);
   }
 
-  /* code highligt */
+  :not(pre) > code {
+    border-radius: 4px;
+    padding: 0.1em 0.3em;
+    background-color: var(--g-surface);
+    color: var(--g-primary-text);
+  }
+
   pre {
-    background-color: #000;
+    background-color: var(--g-surface);
+    border: 1px solid var(--g-border-color-1);
     padding: 15px;
     border-radius: var(--g-border-radius);
     word-break: break-all;

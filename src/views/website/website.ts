@@ -20,13 +20,13 @@ const list: webList[] = [
     list: [
       {
         title: 'Vue',
-        img: 'https://forum.vuejs.org/uploads/default/original/2X/5/555257b8c5e7ecf34ce4f9b952eeaf006adfa339.png',
+        img: 'https://vuejs.org/logo.svg',
         desc: '一个前端框架',
         url: 'https://v3.cn.vuejs.org/',
       },
       {
         title: 'React',
-        img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgVF1dospej2VMDF0sb-TuNCYudETDT6UKVQ&usqp=CAU',
+        img: 'https://react.dev/favicon.ico',
         desc: 'Facebook出的前端框架',
         url: 'https://zh-hans.reactjs.org/',
       },
@@ -56,7 +56,7 @@ const list: webList[] = [
       },
       {
         title: 'Taro',
-        img: 'https://docs.taro.zone/img/logo-taro.png',
+        img: 'https://raw.githubusercontent.com/NervJS/taro-docs/master/static/img/logo-taro.png',
         desc: '京东跨端框架,支持react、vue转换为任意小程序',
         url: 'https://docs.taro.zone/docs/README',
         bgc: '#0000c2'
@@ -70,7 +70,7 @@ const list: webList[] = [
       },
       {
         title: 'VuePress',
-        img: 'https://vuepress.vuejs.org/hero.png',
+        img: 'https://vuepress.vuejs.org/images/hero.png',
         desc: '使用 Vue + webpack 的静态站点生成器。与 Docusaurus, 功能基本相同, 主要依赖 vue 生态。 可以在 Markdown 中使用 Vue 组件，又可以使用 Vue 来开发自定义主题。',
         url: 'https://vuepress.vuejs.org/',
         bgc: '#0000c2'
@@ -88,7 +88,7 @@ const list: webList[] = [
       },
       {
         title: 'vuex',
-        img: 'https://forum.vuejs.org/uploads/default/original/2X/5/555257b8c5e7ecf34ce4f9b952eeaf006adfa339.png',
+        img: 'https://vuejs.org/logo.svg',
         desc: 'Vuex 是一个专为 Vue.js 应用程序开发的状态管理模式 + 库。',
         url: 'https://vuex.vuejs.org/zh/',
       },
@@ -134,7 +134,7 @@ const list: webList[] = [
       },
       {
         title: 'Js-sdsl',
-        img: 'https://js-sdsl.org/assets/image/logo/logo-small.png',
+        img: 'https://avatars.githubusercontent.com/js-sdsl',
         desc: '一款参考 C++ STL 实现的 JavaScript 标准数据结构库, 用于弥补 JavaScript 中缺少一些数据结构的缺点',
         url: 'https://js-sdsl.github.io/#/zh-cn/README',
       },
@@ -146,7 +146,7 @@ const list: webList[] = [
       },
       {
         title: 'axios',
-        img: 'https://axios-http.com/assets/logo.svg',
+        img: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/axios/axios-plain.svg',
         desc: '基于 promise 的网络请求库,可以用于浏览器和 node.js',
         url: 'https://axios-http.com/zh/',
       },
@@ -187,7 +187,7 @@ const list: webList[] = [
       },
       {
         title: 'Syntax Tree',
-        img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDk6lC0E8fO_1Rsjv0iDtCDYZUzMlfTFXb3w&usqp=CAU',
+        img: 'https://avatars.githubusercontent.com/esprima',
         desc: 'Esprima 抽象语法树解析的可视化',
         url: 'https://esprima.org/demo/parse.html',
       },
@@ -278,32 +278,32 @@ const list: webList[] = [
       },
       {
         title: '腾讯 alloyteam',
-        img: 'http://cdn.alloyteam.com/assets/img/alloyteam-w-34df9d.svg',
+        img: 'https://avatars.githubusercontent.com/AlloyTeam',
         desc: '腾讯 技术文章',
         url: 'http://www.alloyteam.com/',
         bgc: 'black'
       },
       {
         title: '京东技术团队',
-        img: 'https://mmbiz.qpic.cn/mmbiz_png/VicflqIDTUVUCLfXzX…B27ick9C1icGBX0icw6xn5YmJicdBSJmDkMA/0?wx_fmt=png',
+        img: 'https://avatars.githubusercontent.com/o2team',
         desc: '京东凹凸实验室技术文章',
         url: 'https://aotu.io/',
       },
       {
         title: '京东设计中心',
-        img: 'https://jelly.jd.com/3.0/fonts/2657ceafd877a9cbe0e7604b36c21906.svg',
+        img: 'https://www.jd.com/favicon.ico',
         desc: '京东设计及工具，资源丰富',
         url: 'https://jelly.jd.com/',
       },
       {
         title: '美团技术团队',
-        img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8X-WEQhqR1WSr2lm_jXytvRzwX9SFjWAl9A&usqp=CAU',
+        img: 'https://www.meituan.com/favicon.ico',
         desc: '美团技术文章',
         url: 'https://tech.meituan.com/',
       },
       {
         title: '百度技术团队',
-        img: 'http://fex.baidu.com/public/images/logo.svg',
+        img: 'https://www.baidu.com/favicon.ico',
         desc: '百度 fex 技术文章',
         url: 'http://fex.baidu.com/',
       },
@@ -339,7 +339,7 @@ const list: webList[] = [
     list: [
       {
         title: 'V2EX',
-        img: 'https://www.v2ex.com/static/img/v2ex@2x.png',
+        img: 'https://cdn.simpleicons.org/v2ex',
         desc: '相对来说比较纯粹的老牌开发者社区, 社区管理也不像 csdn 那样杂乱, 也没有铺天盖地的商业化宣传。V2EX 的使命是为创意工作者打造一个最好的社区，他们在这里可以获得灵感，分享想法，找到伙伴，获得通向目标的加速度。',
         url: 'https://www.v2ex.com/',
       }
@@ -380,13 +380,13 @@ const list: webList[] = [
       },
       {
         title: '年度 JS 明星项目',
-        img: 'https://bestofjs.org/svg/bestofjs.svg',
+        img: 'https://risingstars.js.org/favicon.ico',
         desc: '查看每个年度对 JavaScript 领域的总结,涉及的前端面很广, 时刻关注前端生态的变化及优秀项目的发现',
         url: 'https://risingstars.js.org/2021/zh',
       },
       {
         title: 'Github 有趣开源项目',
-        img: 'https://bestofjs.org/svg/bestofjs.svg',
+        img: 'https://avatars.githubusercontent.com/HelloGitHub',
         desc: '很多有趣的项目，也有可以二开的项目',
         url: 'https://hellogithub.com/',
       },
@@ -547,13 +547,13 @@ const list: webList[] = [
     list: [
       {
         title: 'AI 图片生成',
-        img: 'https://www.craiyon.com/_app/immutable/assets/craiyon_logo-9927047c.png',
+        img: 'https://avatars.githubusercontent.com/craiyon',
         desc: '根据自然语言描述，AI 生成图片',
         url: 'https://www.craiyon.com/'
       },
       {
         title: 'AI 角色聊天',
-        img: 'https://beta.character.ai/static/media/logo-dark.77b3a5cc8e42a91f021f.png',
+        img: 'https://avatars.githubusercontent.com/character-ai',
         desc: '通过给 AI 投喂指定的预料，将它训练成指定的角色，然后跟他聊天，网站上已经有非常多的角色了。',
         url: 'https://beta.character.ai/'
       },
@@ -599,7 +599,7 @@ const list: webList[] = [
       },
       {
         title: '有趣的论文',
-        img: 'https://cfenollosa.com/img/cfenollosa-small.png',
+        img: 'https://avatars.githubusercontent.com/cfenollosa',
         desc: '看上去没用，但有趣的论文',
         url: 'https://cfenollosa.com/funnypapers/index.html#SexNeurogenesis'
       }
@@ -610,7 +610,7 @@ const list: webList[] = [
     list: [
       {
         title: 'NCS',
-        img: 'https://ncs.io/static/web/img/logo.png?_m=1597301782',
+        img: 'https://ncs.io/favicon.ico',
         desc: 'NCS 是一个由创作者为创作者提供的唱片公司和音乐平台，为世界提供免费的高品质电子音乐。',
         url: 'https://ncs.io/music'
       },
